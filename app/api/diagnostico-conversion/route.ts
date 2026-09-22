@@ -55,19 +55,33 @@ function buildHtml(d: Record<string, string>) {
 
 export async function POST(req: NextRequest) {
   try {
-    const data = await req.json();
-    const resend = new Resend(process.env.RESEND_API_KEY);
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error('[api/diagnostico-conversion] RESEND_API_KEY no está definida en las variables de entorno');
+      return NextResponse.json({ ok: false, error: 'missing_key' }, { status: 500 });
+    }
 
-    await resend.emails.send({
-      from: process.env.FROM_EMAIL || 'diagnostico@weblynmx.com',
+    const data = await req.json();
+    const resend = new Resend(apiKey);
+
+    const from = process.env.FROM_EMAIL || 'onboarding@resend.dev';
+
+    const result = await resend.emails.send({
+      from,
       to: 'WeblynMx@gmail.com',
       subject: `Diagnóstico de Conversión · ${data.nombreNegocio || 'Nuevo lead'}`,
       html: buildHtml(data),
     });
 
+    if (result.error) {
+      console.error('[api/diagnostico-conversion] Resend error:', JSON.stringify(result.error));
+      return NextResponse.json({ ok: false, error: result.error.message }, { status: 500 });
+    }
+
     return NextResponse.json({ ok: true });
-  } catch (err) {
-    console.error('[api/diagnostico-conversion]', err);
-    return NextResponse.json({ ok: false }, { status: 500 });
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error('[api/diagnostico-conversion] Exception:', msg);
+    return NextResponse.json({ ok: false, error: msg }, { status: 500 });
   }
 }

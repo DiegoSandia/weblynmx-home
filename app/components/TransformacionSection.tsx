@@ -96,7 +96,7 @@ export default function TransformacionSection() {
       <section id="transformacion">
         <div className="section-wrap">
           <div className="section-header reveal">
-            <span className="eyebrow">Transformación</span>
+            <span className="eyebrow">Experiencias digitales</span>
             <h2 className="section-title" style={{ marginTop: '1rem' }}>
               Así se ve la <span className="accent">diferencia.</span>
             </h2>

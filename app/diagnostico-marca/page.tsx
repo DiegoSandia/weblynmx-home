@@ -306,11 +306,23 @@ export default function DiagnosticoMarcaPage() {
               <div className="dform-nav-btns">
                 <button className="dform-btn-back" onClick={back}>← Atrás</button>
                 <button
-                  className="dform-btn-next"
+                  className={`dform-btn-next${status === 'sending' ? ' is-loading' : ''}`}
                   onClick={submit}
                   disabled={status === 'sending'}
                 >
-                  {status === 'sending' ? 'Enviando…' : 'Enviar diagnóstico ✓'}
+                  {status === 'sending' ? (
+                    <span className="dform-btn-loader">
+                      <span className="dform-btn-spinner" aria-hidden="true" />
+                      <span className="dform-btn-loader-text">Enviando tu diagnóstico</span>
+                      <span className="dform-btn-dots" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                    </span>
+                  ) : (
+                    <>Enviar diagnóstico <span aria-hidden="true">✓</span></>
+                  )}
                 </button>
               </div>
             </div>

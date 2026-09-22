@@ -4,6 +4,7 @@ import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import Cursor from '../components/Cursor';
 import RevealObserver from '../components/RevealObserver';
+import FounderSection from '../components/FounderSection';
 
 export const metadata: Metadata = {
   title: 'Nosotros | WeblynMX',
@@ -109,6 +110,9 @@ export default function NosotrosPage() {
             </div>
           </div>
         </section>
+
+        {/* ── FUNDADOR ─────────────────────────────── */}
+        <FounderSection />
 
         {/* ── PROBLEMA ─────────────────────────────── */}
         <section className="nos-section reveal">

@@ -60,7 +60,7 @@ CLIENTE IDEAL: dueño de negocio en México que ya vende pero se ve amateur digi
 LONGITUD: el artículo debe tener aproximadamente 1500 palabras. Desarrolla cada sección con profundidad real, ejemplos concretos y contexto para México.
 
 ESTRUCTURA DEL ARTÍCULO:
-1) Frontmatter MDX con: title, description, date, slug, ogDescription
+1) Frontmatter MDX con: title, description, date, slug, ogDescription, y category (usa exactamente uno de estos valores según el tema: "precios" para costos y presupuesto, "por-industria" para artículos dirigidos a un giro específico, "comparativas" para comparaciones entre opciones, "problemas" para problemas frecuentes de dueños de negocio, "guias" para conceptos y educación general)
 2) Título H1 con la keyword
 3) Intro de 3-4 líneas que golpee el problema real sin rodeos
 4) 5-6 secciones con H2, cada una con al menos 2-3 párrafos desarrollados
