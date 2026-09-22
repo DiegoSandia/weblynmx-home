@@ -1,14 +1,123 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import './globals.css';
+import WhatsAppFloat from './components/WhatsAppFloat';
+import ScrollProgress from './components/ScrollProgress';
+
+const SITE_URL = 'https://weblynmx.com';
+const SITE_NAME = 'WeblynMX';
+const SITE_TITLE = 'WeblynMX · Sitios web premium y marca digital · CDMX';
+const SITE_DESCRIPTION =
+  'Diseñamos sitios web, identidad visual y sistemas de contacto que ayudan a convertir visitas en mensajes, citas o cotizaciones. Diagnóstico gratuito para negocios en México.';
 
 export const metadata: Metadata = {
-  title: 'WeblynMX · Websites that grow businesses.',
-  description: 'WeblynMX transforma negocios que se ven amateur en marcas que se ven premium. Sitios, landings y branding nivel agencia, en CDMX.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: '%s · WeblynMX',
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: 'Diego Sánchez', url: SITE_URL }],
+  keywords: [
+    'agencia web CDMX',
+    'diseño web premium',
+    'sitios web México',
+    'branding digital',
+    'landing page',
+    'identidad de marca',
+    'Next.js México',
+    'WeblynMX',
+  ],
+  category: 'Digital Agency',
+  openGraph: {
+    type: 'website',
+    locale: 'es_MX',
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'WeblynMX — Sitios web premium y marca digital en CDMX',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ['/og-image.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  alternates: {
+    canonical: SITE_URL,
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: '#0B0B0B',
+};
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}#business`,
+  name: 'WeblynMX',
+  alternateName: 'WeblynMx',
+  url: SITE_URL,
+  logo: `${SITE_URL}/Icono-transparent.png`,
+  image: `${SITE_URL}/og-image.png`,
+  description: SITE_DESCRIPTION,
+  founder: {
+    '@type': 'Person',
+    name: 'Diego Sánchez',
+    jobTitle: 'Fundador · Diseñador digital',
+    alumniOf: 'Licenciatura en Marketing Digital',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Ciudad de México',
+    addressRegion: 'CDMX',
+    addressCountry: 'MX',
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: 'México',
+  },
+  priceRange: '$$-$$$',
+  telephone: '+52 55 4142 6190',
+  email: 'hola@weblynmx.com',
+  sameAs: [
+    'https://wa.me/525541426190',
+  ],
+  serviceType: [
+    'Diseño de sitios web',
+    'Identidad de marca',
+    'Estrategia digital',
+    'Landing pages',
+    'Branding',
+  ],
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: 'MXN',
+    lowPrice: '4500',
+    highPrice: '28000',
+    offerCount: '15',
+  },
 };
 
 const META_PIXEL_ID = '1666136831247375';
@@ -28,6 +137,12 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <Script
+          id="ld-business"
+          type="application/ld+json"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
         <Script id="meta-pixel" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -48,10 +163,12 @@ export default function RootLayout({
             alt=""
           />
         </noscript>
+        <ScrollProgress />
         <div id="cursor-ring"></div>
         <div id="cursor-dot"></div>
         <div className="grain" aria-hidden="true"></div>
         {children}
+        <WhatsAppFloat />
       </body>
     </html>
   );

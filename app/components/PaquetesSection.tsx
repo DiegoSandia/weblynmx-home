@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const PAQUETES = [
   { num: '01', name: 'Vender Más', services: 'Landing + Funnel + CTA optimizado', desc: 'Para negocios con tráfico que no convierten.', img: '/Servicios/Vender Más.png' },
-  { num: '02', name: 'Mejorar la Marca', services: 'Rebrand Visual + Sitio Multi-página + Tarjeta Digital', desc: 'Para negocios que se ven amateur.', img: '/Servicios/Mejorar la Marca.png' },
+  { num: '02', name: 'Mejorar la Marca', services: 'Rebrand Visual + Sitio Multi-página + Tarjeta Digital', desc: 'Para negocios con una presencia digital desactualizada.', img: '/Servicios/Mejorar la Marca.png' },
   { num: '03', name: 'Evento Único', services: 'Invitación Digital + Mini Site + RSVP', desc: 'Bodas, XV, corporativos.', img: '/Servicios/Evento Único.png' },
   { num: '04', name: 'Presencia Rápida', services: 'Landing + Tarjeta Digital · Entrega 5 días', desc: 'Para los que no pueden esperar.', img: '/Servicios/Presencia Rápida.png' },
   { num: '05', name: 'Restaurante & Food', services: 'Menú Digital + Landing + Branding', desc: 'Restaurantes, cafés, dark kitchens.', img: '/Servicios/Restaurante & Food.png' },
@@ -91,7 +91,7 @@ export default function PaquetesSection() {
             Encuentra el paquete para tu <span className="accent">negocio.</span>
           </h2>
           <p className="section-desc">
-            15 paquetes diseñados para industrias específicas. Cada uno con entregables claros y precio cerrado.
+            Soluciones claras según el tipo de proyecto y el giro de tu negocio. Cada una con entregables definidos y precio cerrado.
           </p>
         </div>
 

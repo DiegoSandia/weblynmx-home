@@ -1,11 +1,13 @@
 import Nav from './components/Nav';
 import Hero from './components/Hero';
-import DiagnosticoSection from './components/DiagnosticoSection';
+import CaminosSection from './components/CaminosSection';
+import ProblemaSection from './components/ProblemaSection';
+import QueHacemosSection from './components/QueHacemosSection';
 import TransformacionSection from './components/TransformacionSection';
-import PaquetesSection from './components/PaquetesSection';
-import DiagnosticoCTA from './components/DiagnosticoCTA';
-import BlogPreviewSection from './components/BlogPreviewSection';
-import ContactSection from './components/ContactSection';
+import CasosSection from './components/CasosSection';
+import TestimonialsSection from './components/TestimonialsSection';
+import GarantiasSection from './components/GarantiasSection';
+import FAQSection from './components/FAQSection';
 import CtaFinal from './components/CtaFinal';
 import Footer from './components/Footer';
 import Cursor from './components/Cursor';
@@ -18,12 +20,14 @@ export default function Home() {
       <RevealObserver />
       <Nav />
       <Hero />
-      <DiagnosticoSection />
+      <CaminosSection />
+      <ProblemaSection />
+      <QueHacemosSection />
       <TransformacionSection />
-      <PaquetesSection />
-      <DiagnosticoCTA />
-      <BlogPreviewSection />
-      <ContactSection />
+      <CasosSection />
+      <TestimonialsSection />
+      <GarantiasSection />
+      <FAQSection />
       <CtaFinal />
       <Footer />
     </>

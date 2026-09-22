@@ -60,7 +60,12 @@ export default function Hero() {
     let animId: number;
 
     function initParticles() {
-      const count = Math.min(120, Math.max(60, Math.floor((w * h) / 12000)));
+      const isMobile = w < 720;
+      // Mobile: menos partículas para ahorrar batería/CPU
+      const max = isMobile ? 55 : 120;
+      const min = isMobile ? 30 : 60;
+      const divisor = isMobile ? 22000 : 12000;
+      const count = Math.min(max, Math.max(min, Math.floor((w * h) / divisor)));
       particles = [];
       for (let i = 0; i < count; i++) {
         particles.push({
@@ -196,28 +201,29 @@ export default function Hero() {
 
       <div className="hero-content">
         <div className="hero-eyebrow">
-          <span className="eyebrow">Agencia Web · CDMX</span>
+          <span className="eyebrow">Sitios web premium · Marca digital · CDMX</span>
         </div>
         <h1 className="hero-headline" id="hero-headline">
-          Tu negocio es bueno. Tu presencia digital, <span className="accent">no tanto.</span>
+          Tu presencia digital debería reflejar el valor real de <span className="accent">tu negocio.</span>
         </h1>
-        <p className="hero-subtext">
-          WeblynMX transforma negocios que se ven amateur en marcas que se ven premium. Sin relleno. Sin excusas.
+        <p className="hero-claim">
+          Diseñamos <strong>sitios web</strong>, <strong>identidad visual</strong> y <strong>sistemas de contacto</strong> que ayudan a convertir visitas en mensajes, citas o cotizaciones.
         </p>
         <div className="hero-ctas">
-          <a href="/diagnostico-marca" className="btn btn-primary magnetic">
-            Diagnóstico de Marca <span className="arrow">→</span>
-          </a>
-          <a href="/diagnostico-conversion" className="btn btn-outline magnetic">
-            Diagnóstico de Conversión
+          <a href="/diagnostico" className="btn btn-primary magnetic">
+            Obtener diagnóstico gratis <span className="arrow">→</span>
           </a>
         </div>
         <p className="hero-trust">
-          Diagnóstico estratégico gratuito&nbsp;·&nbsp;Respuesta personalizada en menos de 24&nbsp;h
+          Diagnóstico gratuito&nbsp;·&nbsp;Respuesta en menos de 24&nbsp;h&nbsp;·&nbsp;Sin compromiso
+        </p>
+        <p className="hero-secondary">
+          <a href="#que-hacemos" className="hero-secondary-link">
+            Ver cómo trabajamos <span aria-hidden="true">→</span>
+          </a>
         </p>
       </div>
 
-      <div className="scroll-indicator">Scroll</div>
     </section>
   );
 }

@@ -7,7 +7,7 @@ import RevealObserver from '../components/RevealObserver';
 
 export const metadata: Metadata = {
   title: 'Paquetes — WeblynMX',
-  description: 'Encuentra el paquete ideal para tu negocio. 15 paquetes diseñados por objetivo: vender más, mejorar tu marca, lanzar rápido o construir autoridad digital.',
+  description: 'Te recomendamos la ruta correcta según tu negocio: soluciones claras por objetivo — vender más, fortalecer tu marca, lanzar rápido o construir autoridad digital.',
 };
 
 export default function PaquetesPage() {
