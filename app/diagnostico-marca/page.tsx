@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Cursor from '../components/Cursor';
+import { waLink } from '../lib/whatsapp';
 
-const WA = 'https://wa.me/525541426190';
 const TOTAL = 4;
 
 interface FormData {
@@ -121,6 +121,28 @@ export default function DiagnosticoMarcaPage() {
     }
   }
 
+  // Aviso a WeblynMX: el mensaje ya llega identificado, sin que
+  // el cliente tenga que escribir nada.
+  const waAviso = waLink([
+    'Hola, acabo de completar el *Diagnóstico de Marca* en weblynmx.com.',
+    '',
+    `Nombre: ${data.nombreCompleto.trim()}`,
+    `Negocio: ${data.nombreNegocio.trim()}${data.giro.trim() ? ` (${data.giro.trim()})` : ''}`,
+    data.ciudad.trim() ? `Ciudad: ${data.ciudad.trim()}` : null,
+    data.objetivo.trim() ? `Objetivo: ${data.objetivo.trim()}` : null,
+    '',
+    'Quedo al pendiente de la recomendación.',
+  ]);
+
+  const waError = waLink([
+    'Hola, intenté enviar el *Diagnóstico de Marca* en weblynmx.com pero el formulario falló.',
+    '',
+    data.nombreCompleto.trim() ? `Nombre: ${data.nombreCompleto.trim()}` : null,
+    data.nombreNegocio.trim() ? `Negocio: ${data.nombreNegocio.trim()}` : null,
+    '',
+    '¿Lo continuamos por aquí?',
+  ]);
+
   const inp = (field: keyof FormData, placeholder: string) => (
     <input
       className={`dform-input${errors[field] ? ' error' : ''}`}
@@ -147,10 +169,14 @@ export default function DiagnosticoMarcaPage() {
         <div className="dform-result-icon ok">✓</div>
         <h1 className="dform-result-title">Diagnóstico enviado.</h1>
         <p className="dform-result-sub">
-          Recibimos tu información. Te responderemos con una recomendación personalizada en menos de 24 horas.
+          Recibimos tu información. Te responderemos con una recomendación
+          personalizada en menos de 24 horas.
         </p>
-        <a href={WA} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-          También por WhatsApp <span className="arrow">→</span>
+        <p className="dform-result-nudge">
+          ¿Lo quieres más rápido? Avísanos por WhatsApp y lo revisamos en cuanto llegue.
+        </p>
+        <a href={waAviso} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+          Avisar por WhatsApp <span className="arrow">→</span>
         </a>
         <Link href="/" className="dg-page-back" style={{ marginTop: '2rem' }}>← Volver a WeblynMX</Link>
       </div>
@@ -167,7 +193,7 @@ export default function DiagnosticoMarcaPage() {
         <p className="dform-result-sub">
           No pudimos enviar tu diagnóstico. Escríbenos directamente por WhatsApp y te atendemos de inmediato.
         </p>
-        <a href={WA} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+        <a href={waError} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
           Escribir por WhatsApp <span className="arrow">→</span>
         </a>
         <button className="dform-btn-back" style={{ marginTop: '1rem' }} onClick={() => setStatus('idle')}>
