@@ -1,9 +1,16 @@
+import LazyVideo from './LazyVideo';
+
 export default function CtaFinal() {
   return (
     <section className="cta-final">
-      <video className="cta-video-bg" autoPlay loop muted playsInline>
-        <source src="/Hero/Hero video.mp4" type="video/mp4" />
-      </video>
+      <LazyVideo
+        className="cta-video-bg"
+        poster="/Hero/poster.webp"
+        sources={[
+          { src: '/Hero/hero-mobile.mp4', media: '(max-width: 720px) and (orientation: portrait)' },
+          { src: '/Hero/hero-720.mp4' },
+        ]}
+      />
       <div className="cta-overlay"></div>
       <h2 className="cta-headline reveal">
         Tu negocio ya creció. Que tu presencia digital <span className="accent">lo demuestre.</span>

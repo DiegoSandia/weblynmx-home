@@ -6,8 +6,9 @@ import Cursor from '../components/Cursor';
 import RevealObserver from '../components/RevealObserver';
 
 export const metadata: Metadata = {
-  title: 'Paquetes — WeblynMX',
+  title: 'Paquetes',
   description: 'Te recomendamos la ruta correcta según tu negocio: soluciones claras por objetivo — vender más, fortalecer tu marca, lanzar rápido o construir autoridad digital.',
+  alternates: { canonical: '/paquetes' },
 };
 
 export default function PaquetesPage() {

@@ -4,9 +4,10 @@ import Cursor from '../components/Cursor';
 import RevealObserver from '../components/RevealObserver';
 
 export const metadata: Metadata = {
-  title: 'Diagnóstico Gratuito — WeblynMX',
+  title: 'Diagnóstico gratuito',
   description:
     'Analizamos tu negocio y tu presencia digital actual para recomendarte exactamente qué necesitas. Gratis, personalizado, sin compromiso.',
+  alternates: { canonical: '/diagnostico' },
 };
 
 const VALUE_CARDS = [
@@ -45,7 +46,7 @@ export default function DiagnosticoPage() {
       {/* Top bar */}
       <div className="dgp-topbar">
         <a href="/" className="dgp-topbar-logo">
-          <img src="/Icono-transparent.png" alt="WeblynMX" className="dgp-topbar-icon" />
+          <img src="/icono-96.webp" alt="WeblynMX" className="dgp-topbar-icon" width={96} height={96} />
           <span>WeblynMX</span>
         </a>
         <a href="/" className="dgp-topbar-back">← Volver al inicio</a>

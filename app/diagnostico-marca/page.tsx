@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Cursor from '../components/Cursor';
 import { waLink } from '../lib/whatsapp';
+import { trackPixel } from '../lib/pixel';
 
 const TOTAL = 4;
 
@@ -115,6 +116,7 @@ export default function DiagnosticoMarcaPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
+      if (res.ok) trackPixel('Lead', { content_name: 'Diagnóstico de Marca' });
       setStatus(res.ok ? 'ok' : 'error');
     } catch {
       setStatus('error');

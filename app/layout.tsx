@@ -3,8 +3,10 @@ import Script from 'next/script';
 import './globals.css';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import ScrollProgress from './components/ScrollProgress';
+import PixelEvents from './components/PixelEvents';
 
-const SITE_URL = 'https://weblynmx.com';
+const SITE_URL = 'https://www.weblynmx.com';
+const OG_IMAGE = '/opengraph-image';
 const SITE_NAME = 'WeblynMX';
 const SITE_TITLE = 'WeblynMX · Sitios web premium y marca digital · CDMX';
 const SITE_DESCRIPTION =
@@ -33,13 +35,12 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'es_MX',
-    url: SITE_URL,
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: '/og-image.png',
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: 'WeblynMX — Sitios web premium y marca digital en CDMX',
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ['/og-image.png'],
+    images: [OG_IMAGE],
   },
   robots: {
     index: true,
@@ -62,9 +63,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
       'max-video-preview': -1,
     },
-  },
-  alternates: {
-    canonical: SITE_URL,
   },
 };
 
@@ -79,8 +77,8 @@ const localBusinessSchema = {
   name: 'WeblynMX',
   alternateName: 'WeblynMx',
   url: SITE_URL,
-  logo: `${SITE_URL}/Icono-transparent.png`,
-  image: `${SITE_URL}/og-image.png`,
+  logo: `${SITE_URL}/logo-512.png`,
+  image: `${SITE_URL}${OG_IMAGE}`,
   description: SITE_DESCRIPTION,
   founder: {
     '@type': 'Person',
@@ -100,9 +98,9 @@ const localBusinessSchema = {
   },
   priceRange: '$$-$$$',
   telephone: '+52 55 4142 6190',
-  email: 'hola@weblynmx.com',
+  email: 'weblynmx@gmail.com',
   sameAs: [
-    'https://wa.me/525541426190',
+    'https://www.instagram.com/weblynmx',
   ],
   serviceType: [
     'Diseño de sitios web',
@@ -131,6 +129,7 @@ export default function RootLayout({
     <html lang="es">
       <head>
         <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
         <link
           href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap"
           rel="stylesheet"
@@ -169,6 +168,7 @@ export default function RootLayout({
         <div className="grain" aria-hidden="true"></div>
         {children}
         <WhatsAppFloat />
+        <PixelEvents />
       </body>
     </html>
   );

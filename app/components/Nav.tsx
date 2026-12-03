@@ -85,22 +85,27 @@ export default function Nav() {
     <>
       <nav className={`nav nav-minimal${open ? ' is-open' : ''}`} id="nav">
         <a href="/" className="nav-logo" aria-label="WeblynMX inicio">
-          <img src="/Icono-transparent.png" alt="" className="nav-logo-img" />
+          <img src="/icono-96.webp" alt="" className="nav-logo-img" width={96} height={96} />
           <span>WeblynMX</span>
         </a>
 
-        <button
-          className="nav-menu-btn"
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-          aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span className="nav-menu-text">{open ? 'Cerrar' : 'Menú'}</span>
-          <span className="nav-menu-icon" aria-hidden="true">
-            <span className={`nav-menu-bar${open ? ' is-open' : ''}`} />
-            <span className={`nav-menu-bar${open ? ' is-open' : ''}`} />
-          </span>
-        </button>
+        <div className="nav-actions">
+          <a href="/diagnostico" className="nav-cta">
+            Diagnóstico<span className="nav-cta-long"> gratis</span> <span aria-hidden="true">→</span>
+          </a>
+          <button
+            className="nav-menu-btn"
+            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span className="nav-menu-text">{open ? 'Cerrar' : 'Menú'}</span>
+            <span className="nav-menu-icon" aria-hidden="true">
+              <span className={`nav-menu-bar${open ? ' is-open' : ''}`} />
+              <span className={`nav-menu-bar${open ? ' is-open' : ''}`} />
+            </span>
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -157,7 +162,7 @@ export default function Nav() {
                 </div>
                 <div className="nav-overlay-meta">
                   <span>WeblynMX · CDMX</span>
-                  <span>hola@weblynmx.com</span>
+                  <a href="mailto:weblynmx@gmail.com">weblynmx@gmail.com</a>
                 </div>
               </motion.div>
             </div>

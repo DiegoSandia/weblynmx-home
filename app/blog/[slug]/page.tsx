@@ -26,10 +26,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
+  const description = post.meta.ogDescription || post.meta.description;
+  const published = toIso(post.meta.date);
   return {
-    title: `${post.meta.title} | WeblynMX`,
-    description: post.meta.ogDescription || post.meta.description,
+    title: post.meta.title,
+    description,
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: {
+      type: 'article',
+      url: `/blog/${slug}`,
+      title: post.meta.title,
+      description,
+      siteName: 'WeblynMX',
+      locale: 'es_MX',
+      images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
+      ...(published && { publishedTime: published }),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.meta.title,
+      description,
+      images: ['/opengraph-image'],
+    },
   };
+}
+
+function toIso(date: unknown): string | undefined {
+  if (!date) return undefined;
+  const d = new Date(date as string);
+  return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -41,9 +66,30 @@ export default async function BlogPostPage({ params }: Props) {
   const minutes = readingTimeMinutes(post.content);
   const related = getRelatedPosts(slug, post.meta.category, 3);
   const catLabel = CATEGORIES[post.meta.category] ?? post.meta.category;
+  const published = toIso(post.meta.date);
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.meta.title,
+    description: post.meta.description,
+    ...(published && { datePublished: published, dateModified: published }),
+    mainEntityOfPage: `https://www.weblynmx.com/blog/${slug}`,
+    image: 'https://www.weblynmx.com/opengraph-image',
+    inLanguage: 'es-MX',
+    author: { '@type': 'Person', name: 'Diego Sánchez', url: 'https://www.weblynmx.com/nosotros' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'WeblynMX',
+      logo: { '@type': 'ImageObject', url: 'https://www.weblynmx.com/logo-512.png' },
+    },
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }}
+      />
       <Cursor />
       <Nav />
 

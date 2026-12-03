@@ -27,15 +27,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
   if (category === 'todos') {
     return {
-      title: 'Todos los artículos | Blog WeblynMX',
+      title: 'Todos los artículos del blog',
       description: 'Todos los artículos del blog de WeblynMX sobre diseño web, precios y presencia digital.',
+      alternates: { canonical: '/blog/tema/todos' },
     };
   }
   const label = CATEGORIES[category];
   if (!label) return {};
   return {
-    title: `${label} | Blog WeblynMX`,
+    title: `${label} · Blog`,
     description: `Artículos sobre ${label.toLowerCase()} en el blog de WeblynMX.`,
+    alternates: { canonical: `/blog/tema/${category}` },
   };
 }
 

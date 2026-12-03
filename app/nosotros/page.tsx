@@ -7,9 +7,10 @@ import RevealObserver from '../components/RevealObserver';
 import FounderSection from '../components/FounderSection';
 
 export const metadata: Metadata = {
-  title: 'Nosotros | WeblynMX',
+  title: 'Nosotros',
   description:
     'WeblynMX es un estudio digital premium que crea presencia web estratégica para negocios que quieren verse más profesionales, confiables y listos para vender.',
+  alternates: { canonical: '/nosotros' },
 };
 
 const BULLETS = [

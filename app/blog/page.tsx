@@ -16,9 +16,10 @@ import {
 } from '../lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Blog | WeblynMX',
+  title: 'Blog',
   description:
     'Guías, comparativas y recursos sobre diseño web premium y presencia digital para negocios en México.',
+  alternates: { canonical: '/blog' },
 };
 
 const CATEGORY_DESC: Record<string, string> = {

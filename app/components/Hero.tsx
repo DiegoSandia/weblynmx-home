@@ -1,55 +1,33 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
+
+const HEADLINE = 'Tu presencia digital debería reflejar el valor real de'.split(' ');
+const wordDelay = (i: number) => `${0.15 + i * 0.05}s`;
+
+function makeGlowSprite(dpr: number) {
+  const size = Math.ceil(64 * dpr);
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d')!;
+  const half = size / 2;
+  const grad = g.createRadialGradient(half, half, 0, half, half, half);
+  grad.addColorStop(0, 'rgba(139,255,97,1)');
+  grad.addColorStop(0.12, 'rgba(139,255,97,0.92)');
+  grad.addColorStop(0.2, 'rgba(139,255,97,0.35)');
+  grad.addColorStop(1, 'rgba(139,255,97,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, size, size);
+  return c;
+}
 
 export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Word-by-word animation
-  useEffect(() => {
-    const h = document.getElementById('hero-headline');
-    if (!h) return;
-
-    const walker = (node: HTMLElement) => {
-      const out = document.createDocumentFragment();
-      node.childNodes.forEach((child) => {
-        if (child.nodeType === Node.TEXT_NODE) {
-          const parts = (child.textContent || '').split(/(\s+)/);
-          parts.forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) {
-              out.appendChild(document.createTextNode(' '));
-            } else {
-              const span = document.createElement('span');
-              span.className = 'word';
-              span.textContent = part;
-              out.appendChild(span);
-            }
-          });
-        } else if (child.nodeType === Node.ELEMENT_NODE) {
-          const wrap = document.createElement('span');
-          wrap.className = 'word';
-          wrap.appendChild((child as HTMLElement).cloneNode(true));
-          out.appendChild(wrap);
-        }
-      });
-      return out;
-    };
-
-    const frag = walker(h);
-    h.innerHTML = '';
-    h.appendChild(frag);
-
-    const words = h.querySelectorAll('.word');
-    words.forEach((w, i) => {
-      (w as HTMLElement).style.animationDelay = (0.4 + i * 0.06) + 's';
-    });
-  }, []);
-
-  // Particle canvas
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -57,13 +35,15 @@ export default function Hero() {
     let mouseX = -9999, mouseY = -9999;
     let mx = -9999, my = -9999;
     let particles: { x: number; y: number; vx: number; vy: number; r: number; pulse: number }[] = [];
-    let animId: number;
+    let animId = 0;
+    let running = false;
+    let inView = true;
+    let sprite = makeGlowSprite(1);
 
     function initParticles() {
       const isMobile = w < 720;
-      // Mobile: menos partículas para ahorrar batería/CPU
-      const max = isMobile ? 55 : 120;
-      const min = isMobile ? 30 : 60;
+      const max = isMobile ? 40 : 110;
+      const min = isMobile ? 24 : 60;
       const divisor = isMobile ? 22000 : 12000;
       const count = Math.min(max, Math.max(min, Math.floor((w * h) / divisor)));
       particles = [];
@@ -86,10 +66,12 @@ export default function Hero() {
       canvas!.width = w * dpr;
       canvas!.height = h * dpr;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sprite = makeGlowSprite(dpr);
       initParticles();
     }
 
     const MAX_DIST = 180;
+    const MAX_DIST_SQ = MAX_DIST * MAX_DIST;
     const MOUSE_RADIUS = 280;
 
     function draw() {
@@ -113,7 +95,7 @@ export default function Hero() {
       ctx!.fillStyle = cg;
       ctx!.fillRect(0, 0, w, h);
 
-      particles.forEach((p) => {
+      for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
         p.pulse += 0.025;
@@ -127,16 +109,17 @@ export default function Hero() {
             p.y += (dy / dist) * (1 - dist / MOUSE_RADIUS) * 0.55;
           }
         }
-      });
+      }
 
       ctx!.lineWidth = 1;
       for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i], b = particles[j];
+          const b = particles[j];
           const dx = a.x - b.x, dy = a.y - b.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < MAX_DIST) {
-            ctx!.strokeStyle = `rgba(139,255,97,${(1 - dist / MAX_DIST) * 0.5})`;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < MAX_DIST_SQ) {
+            ctx!.strokeStyle = `rgba(139,255,97,${(1 - Math.sqrt(d2) / MAX_DIST) * 0.5})`;
             ctx!.beginPath();
             ctx!.moveTo(a.x, a.y);
             ctx!.lineTo(b.x, b.y);
@@ -145,47 +128,48 @@ export default function Hero() {
         }
       }
 
-      particles.forEach((p) => {
-        const r = p.r + Math.sin(p.pulse) * 0.7;
-        ctx!.shadowColor = '#8BFF61';
-        ctx!.shadowBlur = 20;
-        ctx!.beginPath();
-        ctx!.arc(p.x, p.y, r, 0, Math.PI * 2);
-        ctx!.fillStyle = 'rgba(139,255,97,0.92)';
-        ctx!.fill();
-      });
-      ctx!.shadowBlur = 0;
+      for (const p of particles) {
+        const size = (p.r + Math.sin(p.pulse) * 0.7) * 10;
+        ctx!.drawImage(sprite, p.x - size / 2, p.y - size / 2, size, size);
+      }
 
       animId = requestAnimationFrame(draw);
     }
 
-    window.addEventListener('resize', resize);
-    resize();
-
-    const hero = canvas.parentElement;
-    if (hero) {
-      const onMove = (e: PointerEvent) => {
-        const rect = canvas.getBoundingClientRect();
-        mouseX = e.clientX - rect.left;
-        mouseY = e.clientY - rect.top;
-      };
-      const onLeave = () => { mouseX = -9999; mouseY = -9999; };
-      hero.addEventListener('pointermove', onMove as EventListener);
-      hero.addEventListener('pointerleave', onLeave);
-
-      draw();
-
-      return () => {
-        window.removeEventListener('resize', resize);
-        hero.removeEventListener('pointermove', onMove as EventListener);
-        hero.removeEventListener('pointerleave', onLeave);
+    function sync() {
+      const shouldRun = inView && !document.hidden;
+      if (shouldRun && !running) {
+        running = true;
+        animId = requestAnimationFrame(draw);
+      } else if (!shouldRun && running) {
+        running = false;
         cancelAnimationFrame(animId);
-      };
+      }
     }
 
-    draw();
+    const hero = canvas.parentElement!;
+    const onMove = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      mouseX = e.clientX - rect.left;
+      mouseY = e.clientY - rect.top;
+    };
+    const onLeave = () => { mouseX = -9999; mouseY = -9999; };
+    const io = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
+
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', sync);
+    hero.addEventListener('pointermove', onMove);
+    hero.addEventListener('pointerleave', onLeave);
+    io.observe(hero);
+    resize();
+    sync();
+
     return () => {
       window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', sync);
+      hero.removeEventListener('pointermove', onMove);
+      hero.removeEventListener('pointerleave', onLeave);
+      io.disconnect();
       cancelAnimationFrame(animId);
     };
   }, []);
@@ -193,10 +177,20 @@ export default function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero-fallback"></div>
-      <video className="hero-video" autoPlay loop muted playsInline poster="">
-        <source src="/Hero/Hero video.mp4" type="video/mp4" />
+      <video
+        className="hero-video"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        poster="/Hero/poster.webp"
+        aria-hidden="true"
+      >
+        <source src="/Hero/hero-mobile.mp4" type="video/mp4" media="(max-width: 720px) and (orientation: portrait)" />
+        <source src="/Hero/hero-720.mp4" type="video/mp4" />
       </video>
-      <canvas className="hero-canvas" id="hero-canvas" ref={canvasRef}></canvas>
+      <canvas className="hero-canvas" id="hero-canvas" ref={canvasRef} aria-hidden="true"></canvas>
       <div className="hero-vignette"></div>
 
       <div className="hero-content">
@@ -204,7 +198,14 @@ export default function Hero() {
           <span className="eyebrow">Sitios web premium · Marca digital · CDMX</span>
         </div>
         <h1 className="hero-headline" id="hero-headline">
-          Tu presencia digital debería reflejar el valor real de <span className="accent">tu negocio.</span>
+          {HEADLINE.map((word, i) => (
+            <Fragment key={i}>
+              <span className="word" style={{ animationDelay: wordDelay(i) }}>{word}</span>{' '}
+            </Fragment>
+          ))}
+          <span className="word" style={{ animationDelay: wordDelay(HEADLINE.length) }}>
+            <span className="accent">tu negocio.</span>
+          </span>
         </h1>
         <p className="hero-claim">
           Diseñamos <strong>sitios web</strong>, <strong>identidad visual</strong> y <strong>sistemas de contacto</strong> que ayudan a convertir visitas en mensajes, citas o cotizaciones.

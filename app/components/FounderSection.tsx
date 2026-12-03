@@ -28,8 +28,12 @@ export default function FounderSection() {
               )}
               <div className="founder-photo">
                 <img
-                  src="/founder/diego.png"
+                  src="/founder/diego.webp"
                   alt="Diego Sánchez, fundador de WeblynMX"
+                  width={900}
+                  height={1125}
+                  loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     (e.target as HTMLImageElement).style.display = 'none';
                     const placeholder = (e.target as HTMLImageElement).nextElementSibling as HTMLElement | null;

@@ -10,7 +10,7 @@ const CASOS = [
     tag: 'Restaurante',
     name: 'Casa Aurelio',
     service: 'Menú Digital + Sitio',
-    img: '/Proyectos/Casa Aurelio · Restaurante-MenuDigital.png',
+    img: '/Proyectos/casa-aurelio.webp',
     partida:
       'Menú impreso que había que reimprimir con cada cambio de precios, y una presencia digital que no reflejaba la calidad de la cocina.',
     solucion:
@@ -24,7 +24,7 @@ const CASOS = [
     tag: 'Bienes Raíces',
     name: 'Summit',
     service: 'Landing de Ventas',
-    img: '/Proyectos/Summit-Bienes Raices-LandingPage.png',
+    img: '/Proyectos/summit.webp',
     partida:
       'Propiedades de ticket alto anunciadas con enlaces genéricos que restaban seriedad justo frente al comprador más exigente.',
     solucion:
@@ -38,7 +38,7 @@ const CASOS = [
     tag: 'Clínica Dental',
     name: 'Elevate',
     service: 'Sitio Premium',
-    img: '/Proyectos/Elevate-clinica dental-SitioPremium.png',
+    img: '/Proyectos/elevate.webp',
     partida:
       'Equipo y tratamientos de primer nivel, pero un sitio que generaba dudas antes de la primera cita.',
     solucion:
@@ -83,7 +83,10 @@ export default function CasosSection() {
                 <img
                   src={c.img}
                   alt={`${c.name} · ${c.service}`}
+                  width={1400}
+                  height={788}
                   loading="lazy"
+                  decoding="async"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
                 <span className="pf-tag">{c.tag}</span>
