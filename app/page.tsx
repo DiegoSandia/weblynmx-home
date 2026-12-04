@@ -1,11 +1,10 @@
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import CaminosSection from './components/CaminosSection';
-import ProblemaSection from './components/ProblemaSection';
-import QueHacemosSection from './components/QueHacemosSection';
+import ValorSection from './components/ValorSection';
 import TransformacionSection from './components/TransformacionSection';
 import CasosSection from './components/CasosSection';
-import GarantiasSection from './components/GarantiasSection';
+import FounderQuote from './components/FounderQuote';
 import FAQSection from './components/FAQSection';
 import CtaFinal from './components/CtaFinal';
 import Footer from './components/Footer';
@@ -39,12 +38,11 @@ export default function Home() {
       <RevealObserver />
       <Nav />
       <Hero />
-      <CaminosSection />
-      <ProblemaSection />
-      <QueHacemosSection />
       <TransformacionSection />
+      <CaminosSection />
+      <ValorSection />
       <CasosSection />
-      <GarantiasSection />
+      <FounderQuote />
       <FAQSection />
       <CtaFinal />
       <Footer />

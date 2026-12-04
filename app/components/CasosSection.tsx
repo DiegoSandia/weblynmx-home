@@ -2,9 +2,8 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 
-// EDITAR: cada caso debe corresponder a un proyecto real entregado.
-// El campo `metric` solo se muestra si tiene valor — llénalo únicamente con
-// resultados reales confirmados por el cliente (ej. '+38% reservas en 60 días').
+// Proyectos de muestra: no afirmar resultados. `resultado` y `metric` solo se muestran si
+// tienen valor; llénalos únicamente con datos reales confirmados por un cliente.
 const CASOS = [
   {
     tag: 'Restaurante',
@@ -15,8 +14,7 @@ const CASOS = [
       'Menú impreso que había que reimprimir con cada cambio de precios, y una presencia digital que no reflejaba la calidad de la cocina.',
     solucion:
       'Menú digital con QR por mesa y sitio con ubicación y reservas directas por WhatsApp. Todo carga en menos de 2 segundos desde cualquier celular.',
-    resultado:
-      'Los precios se actualizan en minutos sin pasar por imprenta. El primer contacto con el cliente ya está al nivel del lugar.',
+    resultado: '',
     metric: '',
     metricLabel: '',
   },
@@ -29,8 +27,7 @@ const CASOS = [
       'Propiedades de ticket alto anunciadas con enlaces genéricos que restaban seriedad justo frente al comprador más exigente.',
     solucion:
       'Landing de ventas con catálogo de propiedades, recorrido visual y contacto directo con el asesor, pensada para recibir tráfico de anuncios.',
-    resultado:
-      'Cada campaña ahora apunta a una página que respalda el precio de la propiedad en vez de ponerlo en duda.',
+    resultado: '',
     metric: '',
     metricLabel: '',
   },
@@ -43,8 +40,7 @@ const CASOS = [
       'Equipo y tratamientos de primer nivel, pero un sitio que generaba dudas antes de la primera cita.',
     solucion:
       'Sitio premium con agenda de citas y tratamientos explicados sin tecnicismos. Diseño que transmite lo mismo que el consultorio: limpieza y precisión.',
-    resultado:
-      'La primera impresión ocurre en el sitio, no en la sala de espera. El paciente llega a consulta ya convencido.',
+    resultado: '',
     metric: '',
     metricLabel: '',
   },
@@ -63,9 +59,9 @@ export default function CasosSection() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="eyebrow">Casos de estudio</span>
+          <span className="eyebrow">Proyectos de muestra</span>
           <h2 className="section-title" style={{ marginTop: '1rem' }}>
-            El antes, el después y el <span className="accent">porqué.</span>
+            Cada tipo de negocio, <span className="accent">su propia solución.</span>
           </h2>
         </motion.div>
 
@@ -97,17 +93,19 @@ export default function CasosSection() {
                 <h3 className="caso-name">{c.name}</h3>
 
                 <div className="caso-block">
-                  <span className="caso-label">El punto de partida</span>
+                  <span className="caso-label">El reto</span>
                   <p>{c.partida}</p>
                 </div>
                 <div className="caso-block">
-                  <span className="caso-label">Lo que construimos</span>
+                  <span className="caso-label">Lo que diseñamos</span>
                   <p>{c.solucion}</p>
                 </div>
-                <div className="caso-block">
-                  <span className="caso-label">Lo que cambió</span>
-                  <p>{c.resultado}</p>
-                </div>
+                {c.resultado && (
+                  <div className="caso-block">
+                    <span className="caso-label">Lo que cambió</span>
+                    <p>{c.resultado}</p>
+                  </div>
+                )}
 
                 {c.metric && (
                   <div className="caso-metric">
@@ -127,7 +125,7 @@ export default function CasosSection() {
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="casos-cta-text">¿Tu negocio podría ser el siguiente caso?</p>
+          <p className="casos-cta-text">¿Quieres algo así para tu negocio?</p>
           <a href="/diagnostico" className="btn btn-primary magnetic">
             Obtener diagnóstico gratis <span className="arrow">→</span>
           </a>

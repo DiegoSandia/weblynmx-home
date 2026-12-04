@@ -101,112 +101,98 @@ export default function TransformacionSection() {
   }, []);
 
   return (
-    <>
-      {/* ANTES Y DESPUÉS — LANDING */}
-      <section id="transformacion">
-        <div className="section-wrap">
-          <div className="section-header reveal">
-            <span className="eyebrow">Experiencias digitales</span>
-            <h2 className="section-title" style={{ marginTop: '1rem' }}>
-              Así se ve la <span className="accent">diferencia.</span>
-            </h2>
-          </div>
+    <section id="transformacion" className="ba-section">
+      <div className="section-wrap">
+        <div className="section-header reveal">
+          <span className="eyebrow">Antes y después</span>
+          <h2 className="section-title" style={{ marginTop: '1rem' }}>
+            Así se ve la <span className="accent">diferencia.</span>
+          </h2>
+          <p className="ba-subtitle">Ejemplos de rediseño: el mismo contenido, otra percepción. Arrastra la línea para comparar.</p>
+        </div>
 
-          <div className="ba-wrap ba-horizontal reveal" id="ba1" data-orient="h">
-            <img
-              className="ba-img ba-after-img"
-              src="/antesydespues/despues-landing.webp"
-              alt="Después: landing page rediseñada con diseño premium y llamada a la acción clara"
-              width={1600}
-              height={900}
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="ba-before-wrap">
+        <div className="ba-grid">
+          <figure className="ba-item ba-item--wide reveal">
+            <div className="ba-wrap ba-horizontal" id="ba1" data-orient="h">
               <img
-                className="ba-img ba-before-img"
-                src="/antesydespues/antes-landing.webp"
-                alt="Antes: landing page original del mismo negocio"
-                width={1536}
-                height={1024}
+                className="ba-img ba-after-img"
+                src="/antesydespues/despues-landing.webp"
+                alt="Después: landing page rediseñada con diseño premium y llamada a la acción clara"
+                width={1600}
+                height={900}
                 loading="lazy"
                 decoding="async"
               />
+              <div className="ba-before-wrap">
+                <img
+                  className="ba-img ba-before-img"
+                  src="/antesydespues/antes-landing.webp"
+                  alt="Antes: landing page original del mismo negocio"
+                  width={1536}
+                  height={1024}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span className="ba-label ba-label-before">Antes</span>
+              <span className="ba-label ba-label-after">Después</span>
+              <div className="ba-divider"></div>
+              <div
+                className="ba-handle"
+                data-magnetic-skip
+                role="slider"
+                tabIndex={0}
+                aria-label="Comparar antes y después de la landing"
+                aria-orientation="horizontal"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={50}
+              >← →</div>
             </div>
+            <figcaption className="ba-caption"><strong>Landing page.</strong> La percepción lo cambia todo.</figcaption>
+          </figure>
 
-            <span className="ba-label ba-label-before">Antes</span>
-            <span className="ba-label ba-label-after">Después</span>
-
-            <div className="ba-divider"></div>
-            <div
-              className="ba-handle"
-              data-magnetic-skip
-              role="slider"
-              tabIndex={0}
-              aria-label="Comparar antes y después de la landing"
-              aria-orientation="horizontal"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={50}
-            >← →</div>
-          </div>
-
-          <p className="ba-caption reveal">El mismo negocio. La misma oferta. La percepción lo cambia todo.</p>
-        </div>
-      </section>
-
-      {/* ANTES Y DESPUÉS — MENÚ */}
-      <section>
-        <div className="section-wrap">
-          <div className="section-header reveal">
-            <span className="eyebrow">Detalles que importan</span>
-            <h2 className="section-title" style={{ marginTop: '1rem' }}>
-              Hasta un <span className="accent">menú</span> comunica quién eres.
-            </h2>
-          </div>
-
-          <div className="ba-wrap ba-vertical reveal" id="ba2" data-orient="v">
-            <img
-              className="ba-img ba-after-img"
-              src="/antesydespues/despues-menu.webp"
-              alt="Después: menú digital del restaurante con diseño premium"
-              width={941}
-              height={1672}
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="ba-before-wrap">
+          <figure className="ba-item ba-item--tall reveal" style={{ ['--reveal-delay' as string]: '.12s' }}>
+            <div className="ba-wrap ba-vertical" id="ba2" data-orient="v">
               <img
-                className="ba-img ba-before-img"
-                src="/antesydespues/antes-menu.webp"
-                alt="Antes: menú impreso original del restaurante"
+                className="ba-img ba-after-img"
+                src="/antesydespues/despues-menu.webp"
+                alt="Después: menú digital del restaurante con diseño premium"
                 width={941}
                 height={1672}
                 loading="lazy"
                 decoding="async"
               />
+              <div className="ba-before-wrap">
+                <img
+                  className="ba-img ba-before-img"
+                  src="/antesydespues/antes-menu.webp"
+                  alt="Antes: menú impreso original del restaurante"
+                  width={941}
+                  height={1672}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span className="ba-label ba-label-before">Antes</span>
+              <span className="ba-label ba-label-after">Después</span>
+              <div className="ba-divider"></div>
+              <div
+                className="ba-handle"
+                data-magnetic-skip
+                role="slider"
+                tabIndex={0}
+                aria-label="Comparar antes y después del menú"
+                aria-orientation="vertical"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={50}
+              >↕</div>
             </div>
-
-            <span className="ba-label ba-label-before">Antes</span>
-            <span className="ba-label ba-label-after">Después</span>
-
-            <div className="ba-divider"></div>
-            <div
-              className="ba-handle"
-              data-magnetic-skip
-              role="slider"
-              tabIndex={0}
-              aria-label="Comparar antes y después del menú"
-              aria-orientation="vertical"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={50}
-            >↕</div>
-          </div>
-
-          <p className="ba-caption reveal">Un menú digital premium no es un lujo. Es la diferencia entre que regresen o no.</p>
+            <figcaption className="ba-caption"><strong>Menú de restaurante.</strong> Hasta un menú comunica quién eres.</figcaption>
+          </figure>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

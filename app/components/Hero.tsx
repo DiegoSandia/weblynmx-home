@@ -2,8 +2,29 @@
 
 import { Fragment, useEffect, useRef } from 'react';
 
-const HEADLINE = 'Tu presencia digital debería reflejar el valor real de'.split(' ');
+const HEADLINE = 'Sitios web que hacen que tu negocio se vea'.split(' ');
+const HEADLINE_ACCENT = 'tan bueno como es.'.split(' ');
 const wordDelay = (i: number) => `${0.15 + i * 0.05}s`;
+
+const SHOWCASE = [
+  { src: 'elevate', alt: 'Sitio premium para clínica dental' },
+  { src: 'casa-aurelio', alt: 'Menú digital para restaurante' },
+  { src: 'summit', alt: 'Landing page para bienes raíces' },
+  { src: 'wedding', alt: 'Invitación digital para boda' },
+  { src: 'spa', alt: 'Sitio premium para spa' },
+  { src: 'gym', alt: 'Landing page para gimnasio' },
+  { src: 'despacho-legal', alt: 'Identidad de marca para despacho legal' },
+];
+const COL_A = [SHOWCASE[0], SHOWCASE[1], SHOWCASE[2], SHOWCASE[3]];
+const COL_B = [SHOWCASE[4], SHOWCASE[5], SHOWCASE[6], SHOWCASE[1]];
+
+function ShowcaseCard({ item }: { item: (typeof SHOWCASE)[number] }) {
+  return (
+    <figure className="hs-card">
+      <img src={`/Proyectos/thumbs/${item.src}.webp`} alt={item.alt} width={720} height={405} loading="lazy" decoding="async" />
+    </figure>
+  );
+}
 
 function makeGlowSprite(dpr: number) {
   const size = Math.ceil(64 * dpr);
@@ -175,7 +196,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="hero" id="top">
+    <section className="hero hero--showcase" id="top">
       <div className="hero-fallback"></div>
       <video
         className="hero-video"
@@ -193,38 +214,59 @@ export default function Hero() {
       <canvas className="hero-canvas" id="hero-canvas" ref={canvasRef} aria-hidden="true"></canvas>
       <div className="hero-vignette"></div>
 
-      <div className="hero-content">
-        <div className="hero-eyebrow">
-          <span className="eyebrow">Sitios web premium · Marca digital · CDMX</span>
+      <div className="hero-grid">
+        <div className="hero-content">
+          <div className="hero-eyebrow">
+            <span className="eyebrow">Sitios web premium · Marca digital · CDMX</span>
+          </div>
+          <h1 className="hero-headline" id="hero-headline">
+            {HEADLINE.map((word, i) => (
+              <Fragment key={i}>
+                <span className="word" style={{ animationDelay: wordDelay(i) }}>{word}</span>{' '}
+              </Fragment>
+            ))}
+            {HEADLINE_ACCENT.map((word, i) => (
+              <Fragment key={`a${i}`}>
+                <span className="word accent" style={{ animationDelay: wordDelay(HEADLINE.length + i) }}>{word}</span>{' '}
+              </Fragment>
+            ))}
+          </h1>
+          <p className="hero-claim">
+            Diseñamos <strong>sitios web</strong>, <strong>identidad visual</strong> y <strong>sistemas de contacto</strong> que ayudan a convertir visitas en mensajes, citas o cotizaciones.
+          </p>
+          <div className="hero-ctas">
+            <a href="/diagnostico" className="btn btn-primary magnetic">
+              Obtener diagnóstico gratis <span className="arrow">→</span>
+            </a>
+            <a href="#transformacion" className="hero-secondary-link hero-ctas-link">
+              Ver el antes y después <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <ul className="hero-facts">
+            <li><strong>Desde $6,500</strong> MXN</li>
+            <li>Primera versión en <strong>7–14 días</strong></li>
+            <li>Diagnóstico <strong>gratis</strong> en 24&nbsp;h</li>
+          </ul>
         </div>
-        <h1 className="hero-headline" id="hero-headline">
-          {HEADLINE.map((word, i) => (
-            <Fragment key={i}>
-              <span className="word" style={{ animationDelay: wordDelay(i) }}>{word}</span>{' '}
-            </Fragment>
-          ))}
-          <span className="word" style={{ animationDelay: wordDelay(HEADLINE.length) }}>
-            <span className="accent">tu negocio.</span>
-          </span>
-        </h1>
-        <p className="hero-claim">
-          Diseñamos <strong>sitios web</strong>, <strong>identidad visual</strong> y <strong>sistemas de contacto</strong> que ayudan a convertir visitas en mensajes, citas o cotizaciones.
-        </p>
-        <div className="hero-ctas">
-          <a href="/diagnostico" className="btn btn-primary magnetic">
-            Obtener diagnóstico gratis <span className="arrow">→</span>
-          </a>
-        </div>
-        <p className="hero-trust">
-          Diagnóstico gratuito&nbsp;·&nbsp;Respuesta en menos de 24&nbsp;h&nbsp;·&nbsp;Sin compromiso
-        </p>
-        <p className="hero-secondary">
-          <a href="#que-hacemos" className="hero-secondary-link">
-            Ver cómo trabajamos <span aria-hidden="true">→</span>
-          </a>
-        </p>
-      </div>
 
+        <div className="hero-showcase" aria-hidden="true">
+          <div className="hs-stage">
+            {[COL_A, COL_B].map((col, c) => (
+              <div className={`hs-col hs-col--${c === 0 ? 'up' : 'down'}`} key={c}>
+                <div className="hs-track">
+                  {[...col, ...col].map((item, i) => <ShowcaseCard item={item} key={i} />)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="hs-strip" aria-hidden="true">
+          <div className="hs-strip-track">
+            {[...SHOWCASE, ...SHOWCASE].map((item, i) => <ShowcaseCard item={item} key={i} />)}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
