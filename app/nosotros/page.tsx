@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import Cursor from '../components/Cursor';
 import RevealObserver from '../components/RevealObserver';
 import FounderSection from '../components/FounderSection';
+import WorkStrip from '../components/WorkStrip';
 
 export const metadata: Metadata = {
   title: 'Nosotros',
@@ -62,19 +63,19 @@ const DIFF = [
 const PARA_SI = [
   'Negocios que ya venden y quieren verse más profesionales.',
   'Dueños que entienden que la confianza afecta ventas.',
-  'Marcas que quieren dejar de verse improvisadas.',
+  'Marcas cuya presencia digital se armó por partes y quieren unificarla.',
   'Proyectos que necesitan presencia premium sin parecer corporativos genéricos.',
 ];
 
 const PARA_NO = [
   'Negocios que solo buscan la opción más barata.',
-  'Personas que quieren "una paginita".',
+  'Quien busca una plantilla rápida sin estrategia detrás.',
   'Proyectos sin claridad mínima de oferta.',
   'Marcas que no quieren invertir en percepción ni experiencia.',
 ];
 
 const PROBLEM_CARDS = [
-  { icon: '↘', text: 'Se ven amateur aunque venden bien.' },
+  { icon: '↘', text: 'Venden bien, pero su imagen no lo refleja.' },
   { icon: '⊘', text: 'Tienen buen servicio, pero mala presentación.' },
   { icon: '↻', text: 'Dependen demasiado de redes y mensajes manuales.' },
 ];
@@ -112,6 +113,8 @@ export default function NosotrosPage() {
           </div>
         </section>
 
+        <WorkStrip title="Algunos de nuestros diseños" />
+
         {/* ── FUNDADOR ─────────────────────────────── */}
         <FounderSection />
 
@@ -121,8 +124,8 @@ export default function NosotrosPage() {
             <div className="nos-problem-wrap">
               <div className="nos-problem-left">
                 <h2 className="nos-section-title">
-                  La mayoría de negocios se ven más baratos<br />
-                  de lo que realmente <span className="accent">son.</span>
+                  Muchos negocios valen más<br />
+                  de lo que su presencia digital <span className="accent">comunica.</span>
                 </h2>
                 <p className="nos-section-text">
                   Un buen negocio puede perder oportunidades si su presencia digital no transmite confianza. No siempre falta calidad. Muchas veces falta percepción.

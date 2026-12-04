@@ -82,7 +82,7 @@ export default function CaminosSection() {
                   <span className="camino-arrow" aria-hidden="true">→</span>
                 </span>
                 <div className="camino-meta">
-                  <span>2 minutos</span>
+                  <span>Menos de 1 minuto</span>
                   <span aria-hidden="true">·</span>
                   <span>Respuesta en menos de 24 h</span>
                 </div>

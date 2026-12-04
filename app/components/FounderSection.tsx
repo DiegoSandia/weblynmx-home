@@ -70,8 +70,8 @@ export default function FounderSection() {
             <div className="founder-body">
               <p>
                 Vengo del marketing digital. Estudié la carrera porque me obsesionaba
-                una pregunta: <strong>¿por qué tantos negocios mexicanos sólidos se
-                venden como amateurs?</strong>
+                una pregunta: <strong>¿por qué tantos negocios mexicanos sólidos tienen
+                una presencia digital por debajo de su nivel?</strong>
               </p>
               <p>
                 Hace un año fundé <strong>WeblynMX</strong> para cambiar eso. Sitios
@@ -92,8 +92,8 @@ export default function FounderSection() {
             </div>
 
             <div className="founder-ctas">
-              <a href="/nosotros" className="btn btn-outline magnetic">
-                Conoce la historia <span className="arrow">→</span>
+              <a href="/diagnostico" className="btn btn-primary magnetic">
+                Pide tu diagnóstico gratis <span className="arrow">→</span>
               </a>
               <a
                 href="https://wa.me/525541426190?text=Hola%20Diego%2C%20quiero%20hablar%20sobre%20mi%20proyecto"

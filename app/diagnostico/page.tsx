@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Cursor from '../components/Cursor';
 import RevealObserver from '../components/RevealObserver';
+import DiagnosticoRapidoForm from '../components/DiagnosticoRapidoForm';
 
 export const metadata: Metadata = {
   title: 'Diagnóstico gratuito',
@@ -52,28 +53,29 @@ export default function DiagnosticoPage() {
         <a href="/" className="dgp-topbar-back">← Volver al inicio</a>
       </div>
 
-      <main className="dgp-main">
-
-        {/* ── HERO ─────────────────────────────────── */}
-        <section className="dgp-hero">
-          <span className="eyebrow dgp-eyebrow">Diagnóstico WeblynMX</span>
-          <h1 className="dgp-hero-title">
-            Descubre qué necesita<br />
-            realmente tu{' '}
-            <span className="accent">presencia digital.</span>
+      <section className="dqf-hero">
+        <div className="dqf-hero-copy">
+          <span className="eyebrow dgp-eyebrow">Diagnóstico gratuito</span>
+          <h1 className="dgp-hero-title dqf-hero-title">
+            Descubre qué necesita tu <span className="accent">presencia digital.</span>
           </h1>
-          <p className="dgp-hero-sub">
-            No se trata de venderte el paquete más caro.<br />
-            Analizamos tu negocio, tu presencia actual y lo que quieres<br className="dgp-br" />
-            lograr para recomendarte la mejor opción.
+          <p className="dgp-hero-sub dqf-hero-sub">
+            No se trata de venderte el paquete más caro. Revisamos tu negocio y tu presencia
+            actual, y te decimos qué conviene mejorar, en qué orden y cuánto cuesta.
           </p>
-          <div className="dgp-hero-cta">
-            <a href="#elegir" className="btn btn-primary magnetic">
-              Hacer diagnóstico gratuito <span className="arrow">→</span>
-            </a>
-            <span className="dgp-no-cost">Sin costo · Sin compromiso</span>
-          </div>
-        </section>
+          <ul className="dgp-wyr-list dqf-wyr">
+            {WHAT_YOU_GET.map((item) => (
+              <li key={item} className="dgp-wyr-item">
+                <span className="dgp-wyr-check">✓</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <DiagnosticoRapidoForm />
+      </section>
+
+      <main className="dgp-main">
 
         {/* ── VALUE CARDS ──────────────────────────── */}
         <section className="dgp-values reveal">
@@ -90,48 +92,16 @@ export default function DiagnosticoPage() {
           ))}
         </section>
 
-        {/* ── QUÉ RECIBES ──────────────────────────── */}
-        <section className="dgp-wyr reveal" style={{ ['--reveal-delay' as string]: '.05s' }}>
-          <div className="dgp-wyr-label">
-            <span className="eyebrow">Lo que obtienes</span>
-          </div>
-          <h2 className="dgp-wyr-title">
-            ¿Qué recibes al completar<br />
-            el <span className="accent">diagnóstico?</span>
-          </h2>
-          <ul className="dgp-wyr-list">
-            {WHAT_YOU_GET.map((item) => (
-              <li key={item} className="dgp-wyr-item">
-                <span className="dgp-wyr-check">✓</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* ── TRUST ────────────────────────────────── */}
-        <section className="dgp-trust reveal" style={{ ['--reveal-delay' as string]: '.05s' }}>
-          <div className="dgp-trust-inner">
-            <span className="dgp-trust-quote">"</span>
-            <h2 className="dgp-trust-title">No hacemos páginas genéricas.</h2>
-            <p className="dgp-trust-text">
-              Cada negocio tiene necesidades distintas.<br />
-              Algunos necesitan vender más.<br />
-              Otros verse más profesionales.<br />
-              Otros lanzar rápido.<br /><br />
-              Por eso primero entendemos el negocio<br className="dgp-br" />
-              y después recomendamos.
-            </p>
-          </div>
-        </section>
-
         {/* ── ELEGIR FORMULARIO ────────────────────── */}
         <section id="elegir" className="dgp-forms-section reveal" style={{ ['--reveal-delay' as string]: '.05s' }}>
-          <span className="eyebrow" style={{ justifyContent: 'center' }}>Elige tu diagnóstico</span>
+          <span className="eyebrow" style={{ justifyContent: 'center' }}>Opcional · 5 minutos</span>
           <h2 className="dgp-forms-title">
-            ¿Cuál describe mejor<br />
-            tu <span className="accent">situación?</span>
+            ¿Prefieres un diagnóstico<br />
+            más <span className="accent">detallado?</span>
           </h2>
+          <p className="dgp-microcopy" style={{ marginBottom: '2rem' }}>
+            Si quieres darnos más contexto desde el inicio, elige el que describe mejor tu situación.
+          </p>
 
           <div className="dgp-hub-grid">
             <Link href="/diagnostico-marca" className="dgp-hub-card">
@@ -179,8 +149,8 @@ export default function DiagnosticoPage() {
             refleja realmente su <span className="accent">valor.</span>
           </h2>
           <div className="dgp-final-btns">
-            <a href="#elegir" className="btn btn-primary magnetic">
-              Comenzar diagnóstico <span className="arrow">→</span>
+            <a href="#formulario" className="btn btn-primary magnetic">
+              Pedir mi diagnóstico gratis <span className="arrow">→</span>
             </a>
             <Link href="/paquetes" className="btn btn-outline magnetic">
               Ver paquetes

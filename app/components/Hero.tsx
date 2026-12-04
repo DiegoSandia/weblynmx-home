@@ -1,24 +1,16 @@
 'use client';
 
 import { Fragment, useEffect, useRef } from 'react';
+import { SHOWCASE, type ShowcaseItem } from '../lib/showcase';
 
 const HEADLINE = 'Sitios web que hacen que tu negocio se vea'.split(' ');
 const HEADLINE_ACCENT = 'tan bueno como es.'.split(' ');
 const wordDelay = (i: number) => `${0.15 + i * 0.05}s`;
 
-const SHOWCASE = [
-  { src: 'elevate', alt: 'Sitio premium para clínica dental' },
-  { src: 'casa-aurelio', alt: 'Menú digital para restaurante' },
-  { src: 'summit', alt: 'Landing page para bienes raíces' },
-  { src: 'wedding', alt: 'Invitación digital para boda' },
-  { src: 'spa', alt: 'Sitio premium para spa' },
-  { src: 'gym', alt: 'Landing page para gimnasio' },
-  { src: 'despacho-legal', alt: 'Identidad de marca para despacho legal' },
-];
 const COL_A = [SHOWCASE[0], SHOWCASE[1], SHOWCASE[2], SHOWCASE[3]];
 const COL_B = [SHOWCASE[4], SHOWCASE[5], SHOWCASE[6], SHOWCASE[1]];
 
-function ShowcaseCard({ item }: { item: (typeof SHOWCASE)[number] }) {
+function ShowcaseCard({ item }: { item: ShowcaseItem }) {
   return (
     <figure className="hs-card">
       <img src={`/Proyectos/thumbs/${item.src}.webp`} alt={item.alt} width={720} height={405} loading="lazy" decoding="async" />

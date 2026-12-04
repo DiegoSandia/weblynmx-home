@@ -51,6 +51,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function splitBeforeNthH2(html: string, n: number): [string, string] {
+  let idx = -1;
+  for (let i = 0; i < n; i++) {
+    idx = html.indexOf('<h2', idx + 1);
+    if (idx === -1) return [html, ''];
+  }
+  return [html.slice(0, idx), html.slice(idx)];
+}
+
 function toIso(date: unknown): string | undefined {
   if (!date) return undefined;
   const d = new Date(date as string);
@@ -64,7 +73,10 @@ export default async function BlogPostPage({ params }: Props) {
 
   const html = await marked(post.content);
   const minutes = readingTimeMinutes(post.content);
-  const related = getRelatedPosts(slug, post.meta.category, 3);
+  const relatedAll = getRelatedPosts(slug, post.meta.category, 5);
+  const related = relatedAll.slice(0, 3);
+  const inlineRelated = relatedAll.slice(3, 5);
+  const [htmlTop, htmlBottom] = splitBeforeNthH2(html, 3);
   const catLabel = CATEGORIES[post.meta.category] ?? post.meta.category;
   const published = toIso(post.meta.date);
   const articleSchema = {
@@ -120,10 +132,27 @@ export default async function BlogPostPage({ params }: Props) {
 
             <hr className="article-divider" />
 
-            <article
-              className="article-body"
-              dangerouslySetInnerHTML={{ __html: html }}
-            />
+            <article className="article-body">
+              <div dangerouslySetInnerHTML={{ __html: htmlTop }} />
+              {htmlBottom && (
+                <>
+                  <aside className="article-inline">
+                    <span className="article-inline-label">Lee también</span>
+                    <ul>
+                      {inlineRelated.map((p) => (
+                        <li key={p.slug}>
+                          <Link href={`/blog/${p.slug}`}>{p.title}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href="/diagnostico" className="article-inline-cta">
+                      ¿No sabes qué necesita tu negocio? Pide un diagnóstico gratis →
+                    </Link>
+                  </aside>
+                  <div dangerouslySetInnerHTML={{ __html: htmlBottom }} />
+                </>
+              )}
+            </article>
 
             <div className="article-cta">
               <p className="article-cta-text">¿Tu negocio necesita esto?</p>

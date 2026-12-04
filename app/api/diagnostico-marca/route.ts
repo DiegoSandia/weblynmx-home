@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { escapeHtml } from '../../lib/escape-html';
 
 function buildHtml(d: Record<string, string>) {
   const row = (label: string, val: string) => `
     <tr>
       <td style="padding:10px 16px;font-size:12px;color:#888;white-space:nowrap;width:180px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,0.04);">${label}</td>
-      <td style="padding:10px 16px;font-size:13px;color:#e8e8e8;border-bottom:1px solid rgba(255,255,255,0.04);">${val || '—'}</td>
+      <td style="padding:10px 16px;font-size:13px;color:#e8e8e8;border-bottom:1px solid rgba(255,255,255,0.04);">${escapeHtml(val) || '—'}</td>
     </tr>`;
 
   const section = (title: string, rows: string) => `
@@ -24,7 +25,7 @@ function buildHtml(d: Record<string, string>) {
     <div style="text-align:center;margin-bottom:28px;">
       <div style="display:inline-block;background:#8BFF61;color:#0B0B0B;font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:5px 16px;border-radius:999px;margin-bottom:14px;">WeblynMX</div>
       <h1 style="font-size:22px;font-weight:700;color:#F5F5F5;margin:0 0 4px;">Nuevo Diagnóstico de Marca</h1>
-      <p style="font-size:13px;color:#888;margin:0;">De: <strong style="color:#8BFF61;">${d.nombreNegocio || 'Sin nombre'}</strong></p>
+      <p style="font-size:13px;color:#888;margin:0;">De: <strong style="color:#8BFF61;">${escapeHtml(d.nombreNegocio) || 'Sin nombre'}</strong></p>
     </div>
     ${section('Datos de contacto',
       row('Nombre completo', d.nombreCompleto) +

@@ -19,7 +19,7 @@ const PAQUETES = [
   {
     num: '02', name: 'Mejorar la Marca', precio: 'Desde $22,000 MXN',
     incluye: ['Rebrand Visual', 'Sitio Multi-página', 'Tarjeta Digital', 'Dominio y Deploy'],
-    paraQuien: 'Negocios que ya existen pero se ven amateur.',
+    paraQuien: 'Negocios que ya existen, pero cuya imagen quedó por debajo de su nivel.',
     porQue: 'Eleva percepción, confianza y autoridad de marca.',
     cat: 'Autoridad', recomendado: true,
   },
@@ -116,6 +116,9 @@ const PAQUETES = [
   },
 ] as const;
 
+const imgSlug = (name: string) =>
+  name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'y').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export default function GuiaPaquetesSection() {
   const [filtro, setFiltro] = useState<Cat>('Todos');
   const reduce = useReducedMotion();
@@ -205,7 +208,17 @@ export default function GuiaPaquetesSection() {
                   />
                 )}
 
-                {p.recomendado && <span className="gpkg-badge glow-card-inner">Recomendado</span>}
+                <div className="gpkg-media glow-card-inner">
+                  <img
+                    src={`/Servicios/thumbs/${imgSlug(p.name)}.webp`}
+                    alt={`Ejemplo de proyecto del paquete ${p.name}`}
+                    width={640}
+                    height={400}
+                    loading={i < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                  {p.recomendado && <span className="gpkg-badge">Recomendado</span>}
+                </div>
 
                 <div className="gpkg-card-top glow-card-inner">
                   <span className="gpkg-num">PAQUETE {p.num}</span>

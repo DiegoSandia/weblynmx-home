@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import ScrollProgress from './components/ScrollProgress';
@@ -169,6 +170,7 @@ export default function RootLayout({
         {children}
         <WhatsAppFloat />
         <PixelEvents />
+        <Analytics />
       </body>
     </html>
   );

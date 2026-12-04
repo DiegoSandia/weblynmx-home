@@ -98,7 +98,13 @@ export function getRecentPosts(limit = 9): PostMeta[] {
 
 export function getRelatedPosts(currentSlug: string, category: string, limit = 3): PostMeta[] {
   const all = getAllPosts();
-  const sameCategory = all.filter((p) => p.category === category && p.slug !== currentSlug);
+  const same = all.filter((p) => p.category === category);
+  const idx = same.findIndex((p) => p.slug === currentSlug);
+  // Rotar desde el artículo actual reparte los enlaces internos en toda la categoría
+  // en lugar de apuntar siempre a los más recientes.
+  const sameCategory = idx >= 0
+    ? [...same.slice(idx + 1), ...same.slice(0, idx)]
+    : same.filter((p) => p.slug !== currentSlug);
   const others = all.filter((p) => p.category !== category && p.slug !== currentSlug);
   return [...sameCategory, ...others].slice(0, limit);
 }
