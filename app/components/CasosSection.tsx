@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 /**
@@ -15,6 +16,7 @@ const CASOS = [
     name: 'El Agave',
     service: 'Sitio + Menú Digital',
     img: '/Proyectos/el-agave.webp',
+    video: '/Proyectos/el-agave.mp4',
     url: 'https://el-agave-arandas.com',
     muestra: false,
     partida:
@@ -30,6 +32,7 @@ const CASOS = [
     name: 'Summit',
     service: 'Landing de Ventas',
     img: '/Proyectos/summit.webp',
+    video: '',
     url: '',
     muestra: true,
     partida:
@@ -45,6 +48,7 @@ const CASOS = [
     name: 'Elevate',
     service: 'Sitio Premium',
     img: '/Proyectos/elevate.webp',
+    video: '',
     url: '',
     muestra: true,
     partida:
@@ -56,6 +60,50 @@ const CASOS = [
     metricLabel: '',
   },
 ];
+
+
+function CasoMedia({ img, video, alt }: { img: string; video: string; alt: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.currentTime = 0;
+    }
+  }, []);
+
+  if (!video) {
+    return (
+      <img
+        src={img}
+        alt={alt}
+        width={1400}
+        height={788}
+        loading="lazy"
+        decoding="async"
+        onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+      />
+    );
+  }
+
+  return (
+    <video
+      ref={ref}
+      poster={img}
+      aria-label={alt}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+    >
+      <source src={video} type="video/mp4" />
+    </video>
+  );
+}
 
 export default function CasosSection() {
   const reduce = useReducedMotion();
@@ -87,15 +135,7 @@ export default function CasosSection() {
               transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="caso-media">
-                <img
-                  src={c.img}
-                  alt={`${c.name} · ${c.service}`}
-                  width={1400}
-                  height={788}
-                  loading="lazy"
-                  decoding="async"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                />
+                <CasoMedia img={c.img} video={c.video} alt={`${c.name} · ${c.service}`} />
                 <span className="pf-tag">{c.tag}</span>
                 {!c.muestra && <span className="caso-badge-live">Cliente real</span>}
               </div>
