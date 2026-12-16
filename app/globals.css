@@ -7254,3 +7254,121 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .work-strip-track { animation: none; }
 }
+
+/* ============================================================
+   PWA — tarjeta de instalación y pantalla sin conexión
+   ============================================================ */
+.install {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: 120;
+  width: min(440px, calc(100vw - 1.6rem));
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(139, 255, 97, 0.22);
+  background: rgba(15, 15, 15, 0.96);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  animation: install-in 0.5s var(--ease-out) both;
+}
+@keyframes install-in {
+  from { opacity: 0; transform: translate(-50%, 18px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+.install-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  grid-row: span 1;
+}
+.install-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.install-copy strong {
+  font-size: 0.92rem;
+  color: var(--text);
+  font-weight: 600;
+}
+.install-copy span {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.install-btn {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.install-x {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.5rem;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+.install-x:hover { color: var(--text); background: rgba(255, 255, 255, 0.07); }
+.install-x svg { width: 14px; height: 14px; }
+
+/* Mientras la tarjeta está en pantalla, el botón de WhatsApp sube para no taparla. */
+.install ~ .wa-float { bottom: 7.75rem; }
+.install { padding-right: 1rem; }
+
+@media (max-width: 420px) {
+  .install { grid-template-columns: auto 1fr; row-gap: 0.7rem; }
+  .install-btn { grid-column: 1 / -1; width: 100%; }
+  .install ~ .wa-float { bottom: 10.5rem; }
+}
+
+/* Pantalla sin conexión */
+.offline {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.1rem;
+  padding: 2rem 1.4rem;
+  background: var(--bg);
+}
+.offline-mark { border-radius: 18px; }
+.offline-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.1;
+  margin: 0;
+}
+.offline-sub {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 420px;
+  margin: 0 0 0.6rem;
+}
+.offline-retry {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(245, 245, 245, 0.18);
+  padding-bottom: 2px;
+  transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+.offline-retry:hover { color: var(--text); border-bottom-color: var(--accent); }

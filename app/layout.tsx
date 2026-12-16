@@ -5,6 +5,7 @@ import './globals.css';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import ScrollProgress from './components/ScrollProgress';
 import PixelEvents from './components/PixelEvents';
+import Pwa from './components/Pwa';
 
 const SITE_URL = 'https://www.weblynmx.com';
 const OG_IMAGE = '/opengraph-image';
@@ -21,6 +22,11 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  appleWebApp: {
+    capable: true,
+    title: SITE_NAME,
+    statusBarStyle: 'black-translucent',
+  },
   authors: [{ name: 'Diego Sánchez', url: SITE_URL }],
   keywords: [
     'agencia web CDMX',
@@ -168,6 +174,7 @@ export default function RootLayout({
         <div id="cursor-dot"></div>
         <div className="grain" aria-hidden="true"></div>
         {children}
+        <Pwa />
         <WhatsAppFloat />
         <PixelEvents />
         <Analytics />
