@@ -2,18 +2,25 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 
-// Proyectos de muestra: no afirmar resultados. `resultado` y `metric` solo se muestran si
-// tienen valor; llénalos únicamente con datos reales confirmados por un cliente.
+/**
+ * `muestra: true` marca los proyectos de demostración. La tarjeta lo dice en pantalla:
+ * un visitante tiene que poder distinguir el trabajo entregado del ejemplo.
+ *
+ * `resultado`, `metric` y `metricLabel` solo se muestran si tienen valor. Llénalos
+ * únicamente con datos reales confirmados por el cliente, nunca con estimaciones.
+ */
 const CASOS = [
   {
     tag: 'Restaurante',
-    name: 'Casa Aurelio',
-    service: 'Menú Digital + Sitio',
-    img: '/Proyectos/casa-aurelio.webp',
+    name: 'El Agave',
+    service: 'Sitio + Menú Digital',
+    img: '/Proyectos/el-agave.webp',
+    url: 'https://el-agave-arandas.com',
+    muestra: false,
     partida:
-      'Menú impreso que había que reimprimir con cada cambio de precios, y una presencia digital que no reflejaba la calidad de la cocina.',
+      'Dos sucursales en Tlalnepantla con una carta amplia y precios que se mueven. Cada ajuste obligaba a reimprimir, y quien quería ver el menú antes de llegar no tenía dónde.',
     solucion:
-      'Menú digital con QR por mesa y sitio con ubicación y reservas directas por WhatsApp. Todo carga en menos de 2 segundos desde cualquier celular.',
+      'Menú digital por categorías con precios al día, reservas y preguntas directo por WhatsApp, ubicación de las dos sucursales y una sección para posadas y grupos. Se instala como app en el celular del comensal.',
     resultado: '',
     metric: '',
     metricLabel: '',
@@ -23,6 +30,8 @@ const CASOS = [
     name: 'Summit',
     service: 'Landing de Ventas',
     img: '/Proyectos/summit.webp',
+    url: '',
+    muestra: true,
     partida:
       'Propiedades de ticket alto anunciadas con enlaces genéricos que restaban seriedad justo frente al comprador más exigente.',
     solucion:
@@ -36,6 +45,8 @@ const CASOS = [
     name: 'Elevate',
     service: 'Sitio Premium',
     img: '/Proyectos/elevate.webp',
+    url: '',
+    muestra: true,
     partida:
       'Equipo y tratamientos de primer nivel, pero un sitio que generaba dudas antes de la primera cita.',
     solucion:
@@ -59,7 +70,7 @@ export default function CasosSection() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="eyebrow">Proyectos de muestra</span>
+          <span className="eyebrow">Nuestro trabajo</span>
           <h2 className="section-title" style={{ marginTop: '1rem' }}>
             Cada tipo de negocio, <span className="accent">su propia solución.</span>
           </h2>
@@ -86,6 +97,7 @@ export default function CasosSection() {
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
                 <span className="pf-tag">{c.tag}</span>
+                {!c.muestra && <span className="caso-badge-live">Cliente real</span>}
               </div>
 
               <div className="caso-body">
@@ -112,6 +124,19 @@ export default function CasosSection() {
                     <span className="caso-metric-num">{c.metric}</span>
                     <span className="caso-metric-label">{c.metricLabel}</span>
                   </div>
+                )}
+
+                {c.url ? (
+                  <a
+                    className="caso-live"
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver el sitio en vivo <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <span className="caso-muestra">Proyecto de muestra</span>
                 )}
               </div>
             </motion.article>
